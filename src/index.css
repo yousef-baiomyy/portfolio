@@ -405,5 +405,12 @@ html.pipe-scroll .scroll-progress { display: none; }
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden;
   }
   .skill-card { padding: 22px; }
+  /* certificates: swipe sideways instead of a very long column */
+  .cert-grid {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    gap: 14px; margin-left: -24px; margin-right: -24px; padding: 4px 24px 14px; scrollbar-width: none;
+  }
+  .cert-grid::-webkit-scrollbar { display: none; }
+  .cert-grid > * { flex: 0 0 84%; scroll-snap-align: center; }
   .contact-email { font-size: clamp(18px, 5.6vw, 24px); }
 }
