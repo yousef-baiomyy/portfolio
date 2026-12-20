@@ -5,7 +5,7 @@ import { PROFILE } from '../data/profile';
 
 /* "Resume" button that opens a small chooser with the targeted CVs.
    The CV list lives in src/data/profile.ts (PROFILE.resumes). */
-export default function ResumeChooser() {
+export default function ResumeChooser({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -21,10 +21,12 @@ export default function ResumeChooser() {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex items-center gap-2 px-8 py-4 bg-[#00F0FF] text-[#050505] font-display text-sm font-semibold uppercase tracking-wider hover:bg-white transition-colors duration-300"
+        className={compact
+          ? 'inline-flex items-center gap-1.5 h-9 px-3 border border-[#00F0FF]/60 text-[#00F0FF] font-display text-[11px] font-semibold uppercase tracking-wider bg-[#050505]/60 backdrop-blur-sm'
+          : 'inline-flex items-center gap-2 px-8 py-4 bg-[#00F0FF] text-[#050505] font-display text-sm font-semibold uppercase tracking-wider hover:bg-white transition-colors duration-300'}
         style={{ pointerEvents: 'auto' }}
       >
-        <FileText size={16} />
+        <FileText size={compact ? 14 : 16} />
         Resume
       </button>
 

@@ -114,7 +114,7 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative min-h-[100dvh] flex items-center py-24 lg:py-32"
+      className="about-sec relative min-h-[100dvh] flex items-center py-24 lg:py-32"
       style={{ zIndex: 2 }}
     >
       <div className="max-w-[1280px] mx-auto px-6 lg:px-12 w-full">

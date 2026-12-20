@@ -154,7 +154,7 @@ export default function Hero() {
         aria-label="Animated data pipeline: keys unlock APIs, a live stream runs beside the batch flow, an ETL magnet cleans the data, a quality gate rejects bad rows, a warehouse builds itself, a dashboard serves it and everything is uploaded to the cloud."
       />
       <div className="hero-pipe-shade" aria-hidden="true" />
-      <div className="relative w-full max-w-[1280px] mx-auto px-6 lg:px-12 py-20">
+      <div className="hero-wrap relative w-full max-w-[1280px] mx-auto px-6 lg:px-12 py-20">
 
         <div className="max-w-2xl">
           {/* Label */}
@@ -183,7 +183,7 @@ export default function Hero() {
           </h1>
 
           {/* Roles */}
-          <div ref={rolesRef} className="mt-8 flex flex-wrap gap-3" style={{ opacity: 0 }}>
+          <div ref={rolesRef} className="hero-roles mt-8 flex flex-wrap gap-3" style={{ opacity: 0 }}>
             {ROLES.map((role, i) => (
               <span
                 key={role}
@@ -215,7 +215,7 @@ export default function Hero() {
           {/* Buttons */}
           <div
             ref={buttonsRef}
-            className="mt-10 flex flex-wrap gap-4"
+            className="hero-btns mt-10 flex flex-wrap gap-4"
           >
             <ResumeChooser />
             <a
@@ -245,7 +245,7 @@ export default function Hero() {
           </div>
 
           {/* Social Links */}
-          <div className="mt-8 flex gap-3" ref={socialsRef}>
+          <div className="hero-socials mt-8 flex gap-3" ref={socialsRef}>
             <a href="https://github.com/yousef-baiomyy" target="_blank" rel="noopener noreferrer"
               className="w-10 h-10 flex items-center justify-center border border-[#23324a] bg-[#03070f]/55 text-[#7a8798] hover:border-[#00F0FF] hover:text-[#00F0FF] transition-all duration-300"
               style={{ pointerEvents: 'auto' }} aria-label="GitHub">
@@ -278,7 +278,7 @@ export default function Hero() {
       {/* Scroll Indicator */}
       <div
         ref={scrollRef}
-        className="absolute bottom-10 left-6 lg:left-12 hidden md:flex flex-col items-center gap-3"
+        className="absolute bottom-10 left-6 lg:left-12 hidden lg:flex flex-col items-center gap-3"
         style={{ opacity: 0 }}
       >
         <span

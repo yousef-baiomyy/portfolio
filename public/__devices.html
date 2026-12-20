@@ -8,5 +8,5 @@ const list=[];
 if(q.get('ys')){const w=+q.get('w')||375,h=+q.get('h')||812;for(const y of q.get('ys').split(','))list.push([w,h,+y]);}
 else for(const s of (q.get('s')||'375x812').split(',')){const [w,h]=s.split('x').map(Number);list.push([w,h,+(q.get('y')||0)]);}
 setTimeout(()=>{for(const [w,h,y] of list){const d=document.createElement('div');d.innerHTML='<div>'+w+'x'+h+' @'+y+'</div>';const f=document.createElement('iframe');f.width=w;f.height=h;f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.src='/';d.appendChild(f);r.appendChild(d);
- if(y)f.addEventListener('load',()=>{setTimeout(()=>{try{const l=f.contentWindow.__lenis;if(l)l.scrollTo(y,{immediate:true});else f.contentWindow.scrollTo(0,y)}catch(e){}},3500)})}},2500);
+ if(y)f.addEventListener('load',()=>{setTimeout(()=>{try{const l=f.contentWindow.__lenis;if(l)l.scrollTo(y,{immediate:true});else f.contentWindow.scrollTo(0,y);d.firstChild.textContent+=' / H='+f.contentDocument.documentElement.scrollHeight}catch(e){}},3500)})}},2500);
 </script></body></html>

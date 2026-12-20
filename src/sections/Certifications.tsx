@@ -161,7 +161,7 @@ export default function Certifications() {
         </h2>
 
         {/* Issuer filter */}
-        <div className="flex flex-wrap gap-2 mb-12">
+        <div className="cat-tabs flex flex-wrap gap-2 mb-12">
           {issuers.map((name) => (
             <button
               key={name}

@@ -355,7 +355,7 @@ export default function Projects() {
         </h2>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2 mb-16">
+        <div className="cat-tabs flex flex-wrap gap-2 mb-16">
           {CATEGORIES.map(cat => (
             <button
               key={cat}
@@ -385,7 +385,7 @@ export default function Projects() {
         )}
 
         {/* Project Cards */}
-        <div key={activeCategory} className="flex flex-col gap-12 lg:gap-16">
+        <div key={activeCategory} className="cards-list flex flex-col gap-12 lg:gap-16">
           {filtered.map((project, index) => (
             <div
               key={project.title}
@@ -397,7 +397,7 @@ export default function Projects() {
               <GridCanvas className="absolute inset-0 opacity-30 pointer-events-auto" />
 
               {/* Category Badge */}
-              <div className="absolute top-4 left-4 z-20">
+              <div className="card-badge absolute top-4 left-4 z-20">
                 <span className="font-mono-custom text-[9px] tracking-widest uppercase px-2 py-1 bg-[#0A0A0A]/80 border border-[#333] text-[#555]">
                   {project.category}
                 </span>
@@ -411,7 +411,7 @@ export default function Projects() {
                 </div>
 
                 {/* Content */}
-                <div className="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-center" style={{ direction: 'ltr' }}>
+                <div className="card-body lg:col-span-5 p-8 lg:p-12 flex flex-col justify-center" style={{ direction: 'ltr' }}>
 
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2 mb-4">
@@ -433,7 +433,7 @@ export default function Projects() {
                   )}
 
                   {/* Description */}
-                  <p className="text-sm text-[#555] leading-relaxed mb-6">
+                  <p className="card-desc text-sm text-[#555] leading-relaxed mb-6">
                     {project.description}
                   </p>
 
