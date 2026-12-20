@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>devices</title>
+<style>body{margin:0;background:#222;font:12px sans-serif;color:#aaa}.row{display:flex;flex-wrap:wrap;gap:12px;padding:10px;align-items:flex-start}iframe{border:1px solid #555;background:#000;display:block}</style></head>
+<body><div class="row" id="r" aria-hidden="true"></div>
+<script>
+// ?w=375&h=812&ys=0,900,1800  (one iframe per scroll offset)  or ?s=375x812,768x1024
+const q=new URLSearchParams(location.search);const r=document.getElementById('r');
+const list=[];
+if(q.get('ys')){const w=+q.get('w')||375,h=+q.get('h')||812;for(const y of q.get('ys').split(','))list.push([w,h,+y]);}
+else for(const s of (q.get('s')||'375x812').split(',')){const [w,h]=s.split('x').map(Number);list.push([w,h,+(q.get('y')||0)]);}
+setTimeout(()=>{for(const [w,h,y] of list){const d=document.createElement('div');d.innerHTML='<div>'+w+'x'+h+' @'+y+'</div>';const f=document.createElement('iframe');f.width=w;f.height=h;f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.src='/';d.appendChild(f);r.appendChild(d);
+ if(y)f.addEventListener('load',()=>{setTimeout(()=>{try{const l=f.contentWindow.__lenis;if(l)l.scrollTo(y,{immediate:true});else f.contentWindow.scrollTo(0,y);d.firstChild.textContent+=' / H='+f.contentDocument.documentElement.scrollHeight}catch(e){}},3500)})}},2500);
+</script></body></html>
