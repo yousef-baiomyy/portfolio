@@ -14,6 +14,7 @@ export interface Project {
   github?: string;          // leave empty for private repos
   liveDemo?: string;
   linkedin?: string;        // LinkedIn post about the project (optional)
+  playStore?: string;       // Google Play listing (optional)
   private?: boolean;        // true → shows a 'Private repository' lock badge
   readme: string;
 }
@@ -214,6 +215,7 @@ The source code is in a **private repository**. All screenshots use **demo data*
     tags: ['Android', 'Capacitor', 'PostgreSQL', 'Supabase', 'RLS', 'Edge Functions', '900+ Tests'],
     description:
       'A production Android app built end to end as a freelance developer for an online Quran academy, live on Google Play with several updates shipped since launch, and ~200 users reached organically before any marketing spend. It runs on a PostgreSQL 16 / Supabase backend with 30+ tables, 35+ versioned migrations, role-based row-level security, Edge Functions for privileged operations, a ledger-based token wallet and 900+ automated tests that block any release that fails.',
+    playStore: 'https://play.google.com/store/apps/details?id=app.vercel.yousef_academy',
     image: '/ya-1.jpg',
     images: ['/ya-1.jpg', '/ya-2.jpg', '/ya-3.jpg', '/ya-4.jpg', '/ya-5.jpg'],
     difficulty: 'Advanced',

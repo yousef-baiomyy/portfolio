@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import type { ReactElement } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, X, Github, BookOpen, ChevronLeft, ChevronRight, ExternalLink, Lock, Linkedin } from 'lucide-react';
+import { ArrowRight, X, Github, BookOpen, ChevronLeft, ChevronRight, ExternalLink, Lock, Linkedin, Play } from 'lucide-react';
 import GridCanvas from '../components/GridCanvas';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -183,6 +183,12 @@ function ReadmeModal({ project, onClose }: { project: Project; onClose: () => vo
               <a href={project.liveDemo} target="_blank" rel="noopener noreferrer"
                 className="flex items-center gap-1.5 font-mono-custom text-[10px] tracking-wider text-[#00F0FF] hover:text-white uppercase transition-colors">
                 <ExternalLink size={12} /> Live Demo
+              </a>
+            )}
+            {project.playStore && (
+              <a href={project.playStore} target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-1.5 font-mono-custom text-[10px] tracking-wider text-[#00F0FF] hover:text-white uppercase transition-colors">
+                <Play size={12} /> Google Play
               </a>
             )}
             {project.linkedin && (
@@ -445,7 +451,14 @@ export default function Projects() {
 
                   {/* CTAs — primary: Live Demo → GitHub → (private) Details */}
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                    {project.liveDemo ? (
+                    {project.playStore ? (
+                      <a href={project.playStore} target="_blank" rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-wider text-black bg-[#00F0FF] px-4 py-2 uppercase hover:bg-white transition-colors duration-300 group/link">
+                        <Play size={13} />
+                        View on Google Play
+                        <ArrowRight size={13} className="transition-transform duration-300 group-hover/link:translate-x-1" />
+                      </a>
+                    ) : project.liveDemo ? (
                       <a href={project.liveDemo} target="_blank" rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-wider text-black bg-[#00F0FF] px-4 py-2 uppercase hover:bg-white transition-colors duration-300 group/link">
                         <ExternalLink size={13} />
@@ -465,6 +478,13 @@ export default function Projects() {
                         <BookOpen size={13} />
                         View Case Study
                         <ArrowRight size={13} className="transition-transform duration-300 group-hover/link:translate-x-1" />
+                      </button>
+                    )}
+                    {project.playStore && (
+                      <button onClick={() => setOpenReadme(project)}
+                        className="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-wider text-[#00F0FF] border border-[#00F0FF]/60 px-4 py-2 uppercase hover:bg-[#00F0FF] hover:text-black transition-colors duration-300">
+                        <BookOpen size={13} />
+                        View Case Study
                       </button>
                     )}
                     {project.linkedin && (
