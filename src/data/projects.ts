@@ -36,8 +36,8 @@ export const PROJECTS: Project[] = [
     tags: ['SSIS', 'SQL Server', 'T-SQL', 'ETL', 'Data Quality'],
     description:
       'A retail company had its sales spread across daily CSV files from each branch, an online orders database, a CRM and Excel product and branch lists, with messy codes, a resent file and invalid rows. I built an SSIS package that loads every branch file through a Foreach Loop and archives it, stages the raw data, removes duplicates, merges branch and online sales with Union All, enriches them with 3 Lookups, and routes bad rows to an error table with the reason instead of dropping them. Result: 204 clean sales rows (38,779.25 total), 28 rows flagged for the business, 0 duplicates, and a package that is safe to re-run.',
-    image: '/nilemart-cover.jpg',
-    images: ['/nilemart-cover.jpg'],
+    image: '/nilemart-01-load-fact.jpg',
+    images: ['/nilemart-01-load-fact.jpg', '/nilemart-02-successful-run.jpg', '/nilemart-03-control-flow.jpg', '/nilemart-04-load-branch-sales.jpg', '/nilemart-05-load-excel.jpg', '/nilemart-06-check-results.jpg'],
     difficulty: 'Intermediate',
     year: '2026',
     linkedin: 'https://lnkd.in/p/e__mxHSt',
@@ -75,7 +75,15 @@ NileMart sells through **4 branches** and an **online store**. Each branch sends
 
 ### Technologies
 - **SSIS** — Foreach Loop, Flat File and Excel sources, Derived Column, Data Conversion, Union All, Lookup, Conditional Split, File System Task
-- **SQL Server / T-SQL** — staging and warehouse tables, de-duplication with ROW_NUMBER(), result checks`,
+- **SQL Server / T-SQL** — staging and warehouse tables, de-duplication with ROW_NUMBER(), result checks
+
+### Screenshots
+![01 · Load Fact data flow: Union All of branch and online sales, 3 Lookups, and a Conditional Split that sends bad rows to an error table.](/nilemart-01-load-fact.jpg)
+![02 · The package after a successful run: every task green.](/nilemart-02-successful-run.jpg)
+![03 · Control flow: truncate, load the Excel lists, loop over the branch files, then load the fact table.](/nilemart-03-control-flow.jpg)
+![04 · Load Branch Sales: each CSV file from the Foreach Loop, with its file name added for lineage.](/nilemart-04-load-branch-sales.jpg)
+![05 · Load Excel: product and branch reference lists into staging.](/nilemart-05-load-excel.jpg)
+![06 · Result checks: 13 files, 204 fact rows, 38,779.25 total sales, and the error rows by reason.](/nilemart-06-check-results.jpg)`,
   },
   {
     title: 'E-Commerce Data Warehouse',
