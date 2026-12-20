@@ -1,4 +1,4 @@
-export const CATEGORIES = ['All', 'End-to-End Analysis projects', 'Analytical/Business Systems', 'Interactive HTML Dashboard', 'Python Projects'] as const;
+export const CATEGORIES = ['All', 'Data Engineering', 'End-to-End Analysis projects', 'Analytical/Business Systems', 'Interactive HTML Dashboard', 'Python Projects'] as const;
 export type Category = typeof CATEGORIES[number];
 
 export interface Project {
@@ -28,12 +28,118 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    title: 'NileMart Sales Integration',
+    subtitle: 'SSIS ETL Package Merging 4 Sales Sources into One Fact Table',
+    category: 'Data Engineering',
+    tags: ['SSIS', 'SQL Server', 'T-SQL', 'ETL', 'Data Quality'],
+    description:
+      'A retail company had its sales spread across daily CSV files from each branch, an online orders database, a CRM and Excel product and branch lists, with messy codes, a resent file and invalid rows. I built an SSIS package that loads every branch file through a Foreach Loop and archives it, stages the raw data, removes duplicates, merges branch and online sales with Union All, enriches them with 3 Lookups, and routes bad rows to an error table with the reason instead of dropping them. Result: 204 clean sales rows (38,779.25 total), 28 rows flagged for the business, 0 duplicates, and a package that is safe to re-run.',
+    image: '/nilemart-cover.jpg',
+    images: ['/nilemart-cover.jpg'],
+    difficulty: 'Intermediate',
+    year: '2026',
+    readme: `## NileMart Sales Integration — SSIS ETL
+
+### Business Problem
+NileMart sells through **4 branches** and an **online store**. Each branch sends a daily CSV file, online orders live in their own SQL Server database, customers sit in a CRM database, and the product and branch lists are Excel files. Codes are written in different ways, one branch **resent a file**, a notes file sits next to the sales files, and some rows are invalid. Management needs **one trusted sales table** to report on.
+
+### Sources
+| Source | What it holds |
+|------|------|
+| 13 branch CSV files | Daily sales from Alexandria, Cairo, Giza and Mansoura (one resent file) |
+| NileMart_Online | Online orders and order items |
+| NileMart_CRM | Customers |
+| Excel | Products and branches |
+
+### What the package does
+1. **Truncate** staging and target tables first, so every run gives the same result
+2. **Foreach Loop** over \`sales_*.csv\` only (the notes file is skipped), loading each file with its **SourceFile** name for lineage, then **moving it to Archive**
+3. **Stage** raw rows in the \`stg\` schema before any cleaning
+4. **Remove duplicates** caused by the resent file
+5. **Union All** branch and online sales into one stream, with a **Channel** column (Branch / Online)
+6. **3 Lookups** to bring in product, branch and customer details
+7. **Conditional Split**: good rows go to \`dw.FactSales\`, bad rows go to \`dw.SalesErrors\` with an **ErrorReason**, so nothing is silently dropped
+
+### Results (from the check script after the run)
+| Check | Result |
+|------|------|
+| Files loaded | 13 |
+| Clean fact rows | **204** |
+| Total sales | **38,779.25** |
+| Rows flagged with a reason | **28** |
+| Duplicates in the fact table | **0** |
+| Rows with no branch | 0 |
+
+### Technologies
+- **SSIS** — Foreach Loop, Flat File and Excel sources, Derived Column, Data Conversion, Union All, Lookup, Conditional Split, File System Task
+- **SQL Server / T-SQL** — staging and warehouse tables, de-duplication with ROW_NUMBER(), result checks`,
+  },
+  {
+    title: 'E-Commerce Data Warehouse',
+    subtitle: 'Kimball Star Schema + Re-runnable T-SQL ETL on SQL Server',
+    category: 'Data Engineering',
+    tags: ['SQL Server', 'T-SQL', 'SSMS', 'Star Schema', 'ETL', 'Data Quality'],
+    description:
+      'Turned a 9-table e-commerce OLTP database into a star-schema warehouse (1 fact, 6 dimensions, order-line grain) with a re-runnable ETL pipeline: staging with load metadata, data profiling, cleaning, surrogate-key lookups and a generated date dimension. A PASS/FAIL validation suite reconciles 1,330 order lines and 6,758,857.76 in total sales exactly to the source, and 7 SQL queries answer the business questions.',
+    image: '/dw-star-schema.jpg',
+    images: ['/dw-star-schema.jpg', '/dw-profiling.jpg', '/dw-reconciliation.jpg', '/dw-validation.jpg', '/dw-analytics.jpg'],
+    difficulty: 'Intermediate',
+    year: '2026',
+    github: 'https://github.com/yousef-baiomyy/ecommerce-data-warehouse',
+    readme: `## E-Commerce Data Warehouse (End-to-End)
+
+### Business Problem
+Answering simple questions such as monthly sales, top categories or the cancellation rate meant joining up to 9 normalized OLTP tables every time. The business needed one model built for analysis, with data it could trust.
+
+### Architecture
+EcommerceOLTP (9 source tables) → \`stg\` schema (raw copies + ETL metadata) → EcommerceDW (1 fact + 6 dimensions) → validation tests and analytical queries
+
+### Dimensional Model (Kimball)
+- **Business process:** Sales · **Grain:** one row per order line
+- **FactSales:** Quantity, UnitPrice, LineTotal, OrderID, OrderItemID
+- **Dimensions:** DimDate, DimCustomer, DimProduct, DimGeography (role-playing shipping city), DimPaymentMethod, DimOrderStatus
+- Surrogate keys (IDENTITY), DateKey = YYYYMMDD, category and country flattened into the dimensions, PK/FK, UNIQUE and CHECK constraints
+
+### ETL Pipeline (7 numbered scripts)
+1. **Create DW** — tables and constraints
+2. **Staging** — raw copies of all 9 tables with load date and source table
+3. **Profiling** — one data-quality report: NULLs, extra spaces, duplicate keys, orphan foreign keys, LineTotal check
+4. **Load dimensions** — cleaned with TRIM, hierarchies flattened, 723-day date dimension generated
+5. **Load fact** — surrogate-key lookups, reconciled to the source
+6. **Validation** — PASS/FAIL report
+7. **Analytics** — 7 business questions
+
+Every load uses \`WHERE NOT EXISTS\`, so the scripts can be re-run without duplicates.
+
+### Data Quality Findings
+- 10 customers with no email and 7 with no phone → set to 'Unknown' so their sales stay in reports
+- 0 extra spaces, duplicate keys, orphan keys or wrong line totals
+
+### Validation
+| Test | Source | Warehouse | Result |
+|------|------|------|------|
+| Order lines | 1,330 | 1,330 | PASS |
+| Total sales | 6,758,857.76 | 6,758,857.76 | PASS |
+| Dimension row counts | match | match | PASS |
+| Duplicate keys, orphan keys, rejected rows | — | 0 | PASS |
+
+### Credits
+Project brief and synthetic dataset from Mohamed Khaled's Data Warehouse mini project; the design and implementation are mine.
+
+### Screenshots
+![01 · Star schema: FactSales at order-line grain with 6 dimensions.](/dw-star-schema.jpg)
+![02 · Data-quality report from profiling.](/dw-profiling.jpg)
+![03 · Source vs warehouse reconciliation.](/dw-reconciliation.jpg)
+![04 · Validation suite: every test PASS.](/dw-validation.jpg)
+![05 · Monthly completed sales from the star schema.](/dw-analytics.jpg)`,
+  },
+  {
     title: 'Physiotherapy Clinic Management System',
     subtitle: 'Paper-to-Digital Operations System for a 10-Physician Clinic',
     category: 'Analytical/Business Systems',
-    tags: ['Next.js', 'Supabase', 'PostgreSQL', 'Row-Level Security', 'RPC'],
+    tags: ['Next.js 15', 'TypeScript', 'Supabase', 'PostgreSQL', 'Row-Level Security', 'Vercel'],
     description:
-      'A clinic management system designed, built and deployed for a physiotherapy clinic with 10 physicians, replacing fully paper-based patient and appointment records. Requirements were gathered directly from the non-technical clinic owner and turned into a PostgreSQL / Supabase data model with row-level security, RPC functions and multi-role access. Currently in pilot use by clinic management and reception.',
+      'A clinic management system designed, built and deployed for the Mohamed Hamid Physiotherapy Clinic, a clinic with 10 physicians that ran entirely on paper. Patients, appointments, sessions and payments now live in one PostgreSQL / Supabase system with role-based security. A doctor module adds attendance check-in, a primary doctor for every patient, visit timing and a personal dashboard for each doctor. The system is complete and ready for handover to the clinic.',
     image: '/clinic-cover.jpg',
     images: ['/clinic-cover.jpg'],
     difficulty: 'Advanced',
@@ -43,83 +149,84 @@ export const PROJECTS: Project[] = [
     readme: `## Physiotherapy Clinic Management System
 
 ### Overview
-A clinic management system for a **physiotherapy clinic with 10 physicians**. The clinic ran entirely on **paper** — patient files and appointment records were handwritten. I designed, built and deployed a system that moves those records into a structured database and a web application used in daily operations.
+A management system for the **Mohamed Hamid Physiotherapy Clinic**, a clinic with **10 physicians** that ran entirely on **paper**. I designed, built and deployed it end to end, from the owner's requirements to a working system that is ready for handover.
 
 ### Business Problem
-Paper-based records made it slow to find patient history, track appointments, and give management a reliable view of what was happening in the clinic. Information lived in folders and notebooks instead of one shared, searchable source of truth.
+Patient files and appointments were handwritten, so finding a patient's history, tracking appointments and knowing what each doctor did took time, and management had no reliable view of the clinic.
 
-### Solution
-A web application backed by a **PostgreSQL / Supabase** data layer. Patient and appointment records are stored in a relational model, and access is controlled per role so each user only sees and changes what their role allows.
+### What the system covers
+- 🗂️ **Patients** — registration with a duplicate-patient check, full visit history
+- 📅 **Appointments & sessions** — booking, rescheduling, session records
+- 💵 **Payments** — what was collected and what is due
+- 📊 **Manager dashboard** — clinic numbers in one place
+- 👥 **Users & roles** — manager, reception and doctor accounts, each seeing only what its role allows
+
+### Doctor Module
+- ✅ **Attendance check-in** — through the clinic Wi-Fi with a PIN, or a QR code on the reception screen that is valid for about a minute; the manager can enter it by hand with a reason
+- 🩺 **Primary doctor for every patient** — chosen at registration; reception can move an appointment to another doctor at any time, and the session is credited to the doctor who actually did it
+- ⏱️ **Visit timing** — arrived, entered session and finished times give wait time and session length
+- 📈 **Personal dashboard per doctor** — each doctor sees only their own patients and appointments, with no money figures
+
+### Security
+- No anonymous access to any table or function
+- Row-level security that only allows **active staff**
+- New accounts start **disabled** until the manager activates them
 
 ### My Role — end to end
-- **Requirements** — gathered directly from the non-technical clinic owner and translated into a data model
-- **Data modeling** — designed the PostgreSQL schema for patient and appointment records
-- **Security** — implemented **row-level security** and **multi-role access**
-- **Business logic** — implemented **RPC functions** in the database
-- **Application** — built the Next.js front end connecting frontend, backend and data layers
-- **Deployment** — shipped and rolled it out to the clinic
-
-### Status
-- 🟢 **In pilot use** by clinic management and reception
-- 📄 Replaced **fully paper-based** patient and appointment records
+Requirements with the non-technical owner · PostgreSQL data model · row-level security · database functions · Next.js application · deployment on Vercel
 
 ### Technologies
-- **Next.js** — web application
-- **Supabase** — authentication and backend
-- **PostgreSQL** — relational data model, row-level security, RPC functions
+- **Next.js 15 / TypeScript** — web application
+- **Supabase / PostgreSQL** — authentication, data model, row-level security, database functions
+- **Vercel** — hosting
 
 ### Privacy
-The source code is in a **private repository** and the system holds real patient data, so no public link or live demo is shared. Any screenshots added here use no real patient information.`,
+The source code is in a **private repository**. Screenshots show no real patient information.`,
   },
   {
     title: 'Yousef Academy',
-    subtitle: 'Quran Memorization & Teaching Platform — PWA + Android',
+    subtitle: 'Quran Learning App — Live on Google Play',
     category: 'Analytical/Business Systems',
-    tags: ['JavaScript', 'PWA', 'Supabase', 'PostgreSQL', 'RLS & RPC', 'Capacitor'],
+    tags: ['Android', 'Capacitor', 'PostgreSQL', 'Supabase', 'RLS', 'Edge Functions', '900+ Tests'],
     description:
-      'A production Quran learning platform that reached ~200 users organically before any marketing spend. It combines a full Mushaf reader with multi-reciter audio, prayer times, recitation (Tasmee3) subscriptions with teachers, quizzes, multiplayer battle rooms and a token wallet — backed by a Supabase / PostgreSQL data layer (22 tables, 16 RPC functions) with row-level security, multi-role authentication, admin controls, offline support and real-time features.',
+      'A production Android app built end to end as a freelance developer for an online Quran academy, live on Google Play with several updates shipped since launch, and ~200 users reached organically before any marketing spend. It runs on a PostgreSQL 16 / Supabase backend with 30+ tables, 35+ versioned migrations, role-based row-level security, Edge Functions for privileged operations, a ledger-based token wallet and 900+ automated tests that block any release that fails.',
     image: '/ya-1.jpg',
     images: ['/ya-1.jpg', '/ya-2.jpg', '/ya-3.jpg', '/ya-4.jpg', '/ya-5.jpg'],
     difficulty: 'Advanced',
     year: '2026',
-    readme: `## Yousef Academy — Quran Memorization & Teaching Platform
+    readme: `## Yousef Academy — Quran Learning App
 
 ### Overview
-**Yousef Academy** is a production Progressive Web App for learning and memorizing the Quran, also packaged as an **Android app**. It reached **~200 users organically before any marketing spend**. I designed and built it end to end: product, UI, data model, backend logic and deployment.
+**Yousef Academy** is a production **Android app, live on Google Play**, built for the owner of an online Quran academy. I built the whole product end to end as a freelance developer: product, UI, Android native code, database, server functions, testing and Google Play releases, with several updates shipped since launch. It reached **~200 users organically before any marketing spend**.
 
 ### What it solves
 Quran students and teachers usually juggle separate tools — a Mushaf app, a prayer-times app, WhatsApp for recitation sessions, and paper for tracking progress. Yousef Academy brings reading, listening, recitation with a teacher, practice and progress tracking into one app, with a parent able to follow a student's progress.
 
 ### Key Features
-- 📖 **Quran reader** — all 114 surahs, word search across the whole Quran (without diacritics), adjustable font size
-- 🎧 **Audio recitation** — multiple reciters, playback speed, sleep timer, verse-by-verse highlighting, background playback bar
-- 🕌 **Prayer** — prayer times with next-prayer countdown, Qibla, Tasbeeh and nearest mosque
-- 🎙️ **Tasmee3 subscriptions** — choose a weekly plan (2 or 3 days/week), number of months, your days and your teacher
-- 🧠 **Memorization tools** — hide words and recite from memory
-- 🎯 **Quizzes** — by surah, difficulty and number of questions; question types include complete the verse, next / previous verse, surah name, word meanings, missing word and similar verses
-- 🎮 **Battle rooms** — create a room or join with a 6-digit code, plus public rooms
-- 🪙 **Wallet** — token balance and top-up packages
-- 👤 **Profile** — student stats (memorized parts, points, streak) and a **parent follow-up code**
-- 🎨 **Neon themes** — 6 color themes, color blending, brightness and preferred reciter
+- 👥 **5 roles** — Student, Teacher, Supervisor, Owner and Observer (parent); staff sign up only with one-time codes
+- 🎙️ **Tasmee3 subscriptions** — 2 or 3 lectures a week, chosen months, days and teacher; private lectures, vacations, teacher rating and evaluations
+- 📖 **Quran reader** — 114 surahs, Uthmani font, word search without diacritics, 17 reciters, verse highlighting, offline downloads
+- 🎯 **Quizzes** — 13 question types, scored on the server
+- 🎮 **Quran Battle** — multiplayer rooms with a 6-digit code, plus public rooms
+- 🕌 **Prayer** — prayer times with the real athan through native Android alarms, Qibla, Tasbeeh and nearest mosque
+- 🪙 **Token wallet**, push notifications, 6 neon themes and offline mode
 
 ### Data & Backend
 | Item | Detail |
 |------|--------|
-| Database | PostgreSQL on Supabase |
-| Schema | 22 tables |
-| Business logic | 16 RPC functions |
-| Security | Row-level security, multi-role authentication |
-| Admin | Admin controls and user management |
-| Offline | Offline functionality (PWA caching) |
-| Live | Real-time features |
+| Database | PostgreSQL 16 on Supabase, 30+ tables in clear domains |
+| Migrations | 35+ versioned, idempotent, guarded SQL migrations from one baseline |
+| Security | Role-based row-level security; privileged actions only through server functions and Edge Functions |
+| Auth | Hashed passwords checked in an Edge Function that issues a signed JWT |
+| Wallet | Append-only ledger, idempotent payments, exact refunds, server-only access |
+| Testing | 900+ automated tests, migration tests on local PostgreSQL 16, Edge Function, Kotlin and UI checks |
+| Release | One-command script: sync → full test suite → signed Android build; stops on the first failing test |
 
 ### Technologies
-- **JavaScript** — single-file PWA front end
-- **Supabase** — authentication, REST API, real-time
-- **PostgreSQL** — schema, RLS, RPC functions
-- **PWA** — installable, offline-capable
-- **Capacitor** — Android build
-- **Vercel** — hosting
+- **JavaScript + Capacitor** — Android app, with native **Kotlin** plugins for audio and alarms
+- **PostgreSQL / Supabase** — PL/pgSQL, row-level security, PostgREST / RPC, Edge Functions (TypeScript / Deno)
+- **Firebase Cloud Messaging** — push notifications
+- **Node test runner, Playwright, PowerShell** — testing and releases
 
 ### Screenshots
 ![01 · Home dashboard and the Mushaf reader with synced recitation and verse highlighting.](/ya-1.jpg)

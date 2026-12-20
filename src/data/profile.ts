@@ -16,7 +16,7 @@ export const PROFILE = {
   roles: ['Data Analyst', 'Business Intelligence', 'Future Data Engineer', 'Full-Stack Builder'],
   typingWords: [
     'Python', 'SQL', 'Power BI', 'DAX', 'Pandas', 'PostgreSQL', 'Supabase',
-    'Next.js', 'TypeScript', 'Data Cleaning', 'Data Modeling', 'Dashboards & KPIs', 'n8n',
+    'SSIS', 'ETL', 'Data Warehousing', 'Next.js', 'TypeScript', 'Data Cleaning', 'Data Modeling', 'Dashboards & KPIs', 'n8n',
   ],
   heroSubtitle:
     'Data Analyst turning raw data into decision-ready insights — and building the apps, dashboards and systems that deliver them. Growing toward Data Engineering.',
@@ -30,7 +30,7 @@ export const PROFILE = {
   aboutParagraphs: [
     "I'm Yousef Mohamed Baiomy, a Data Analyst and Computer Science & AI student at the Faculty of Computers and Artificial Intelligence, Cairo University. I've been doing hands-on data work since December 2025 — freelance client projects, independent analyses, and business analytics systems.",
     'I work with Python, SQL, Power BI, DAX and Excel to clean, model and visualize data — on datasets of 500,000+ rows — and turn it into KPIs, trends, segmentation and business insights that support real decisions.',
-    'I also build the products around the data: web apps, PWAs, dashboards and data layers on PostgreSQL / Supabase with row-level security and role-based access. Next stop: Data Engineering — ETL, data warehousing and cloud.',
+    'I also build the products around the data: web apps, PWAs, dashboards and data layers on PostgreSQL / Supabase with row-level security and role-based access. Now building in Data Engineering: ETL pipelines in SSIS and T-SQL and a Kimball data warehouse, with cloud next.',
   ],
 
   /* ── Experience & education (About section) ── */
