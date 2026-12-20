@@ -121,7 +121,7 @@ export default function Pipeline() {
           {PIPELINE.map((stage, i) => (
             <div key={stage.step} className="contents">
               <div className="pipe-node spotlight group relative flex-1 border border-[#222] bg-[#0A0A0A]/85 p-5 transition-colors duration-300 hover:border-[#00F0FF]">
-                <div className="relative z-[2] h-14 mb-5 overflow-hidden">
+                <div className="pipe-glyph relative z-[2] h-14 mb-5 overflow-hidden">
                   <StageGlyph type={stage.glyph} />
                 </div>
                 <div className="relative z-[2]">

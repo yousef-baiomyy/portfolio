@@ -144,7 +144,7 @@ export default function Contact() {
           <a
             ref={emailRef}
             href="mailto:yousefbaiomy7@gmail.com"
-            className="inline-block font-display text-2xl lg:text-4xl font-medium text-[#00F0FF] hover:text-white transition-colors duration-300 relative group"
+            className="contact-email inline-block font-display text-2xl lg:text-4xl font-medium text-[#00F0FF] hover:text-white transition-colors duration-300 relative group"
             style={{ opacity: 0 }}
           >
             yousefbaiomy7@gmail.com

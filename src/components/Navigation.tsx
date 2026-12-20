@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
+import ResumeChooser from './ResumeChooser';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -137,8 +138,11 @@ export default function Navigation({ onMenuToggle }: NavigationProps) {
             ))}
           </div>
 
-          {/* Right side placeholder for balance */}
-          <div className="w-10" />
+          {/* Right side: placeholder for balance on desktop, quick Resume on phones and tablets */}
+          <div className="hidden lg:block w-10" />
+          <div className="lg:hidden">
+            <ResumeChooser compact />
+          </div>
         </div>
       </nav>
 

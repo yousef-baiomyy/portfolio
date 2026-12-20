@@ -84,13 +84,13 @@ function camStep(dt){
 }
 
 function resize(){
-  const r=hero.getBoundingClientRect();vw=r.width;vh=r.height;
+  const r=cv.getBoundingClientRect();vw=r.width;vh=r.height;
   phone=vw<700;
   dpr=Math.min(devicePixelRatio||1,phone?1.75:2,qual);
   cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);
   const bg=mode==='bg';
   base=phone?vw/780:bg?Math.min(vw/1300,vh/700):Math.min(vw/1120,vh/680);
-  fy=phone?vh*(bg?.3:.33):vh*(bg?.47:.44);
+  fy=phone?vh*(bg?.52:.33):vh*(bg?.47:.44);
   L=Math.max(10,12.5/base);
   POOL=(phone?520:900)*(qual<2?.6:1);
   shots[WHOLE].z=Math.min(1,(vw*.94)/(5850*base));

@@ -161,7 +161,7 @@ export default function Certifications() {
         </h2>
 
         {/* Issuer filter */}
-        <div className="flex flex-wrap gap-2 mb-12">
+        <div className="cat-tabs flex flex-wrap gap-2 mb-12">
           {issuers.map((name) => (
             <button
               key={name}
@@ -181,7 +181,7 @@ export default function Certifications() {
         </div>
 
         {/* Grid */}
-        <div key={issuer} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" style={{ perspective: '1200px' }}>
+        <div key={issuer} className="cert-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" style={{ perspective: '1200px' }}>
           {list.map((c, i) => (
             <article
               key={c.title + c.issuer}
