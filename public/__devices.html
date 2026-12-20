@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>devices</title>
+<style>body{margin:0;background:#222;font:12px sans-serif;color:#aaa}.row{display:flex;gap:16px;padding:12px;align-items:flex-start}iframe{border:1px solid #555;background:#000}</style></head>
+<body><div class="row" id="r"></div>
+<script>
+const q=new URLSearchParams(location.search);const sizes=(q.get('s')||'375x812').split(',');const y=+(q.get('y')||0);const p=q.get('p')||'/';
+const r=document.getElementById('r');
+for(const s of sizes){const [w,h]=s.split('x').map(Number);const d=document.createElement('div');d.innerHTML='<div>'+s+'</div>';const f=document.createElement('iframe');f.width=w;f.height=h;f.src=p+(y?'#y'+y:'');d.appendChild(f);r.appendChild(d);
+ if(y)f.addEventListener('load',()=>{setTimeout(()=>{try{f.contentWindow.scrollTo(0,y);const l=f.contentWindow.__lenis;if(l)l.scrollTo(y,{immediate:true})}catch(e){}},3500)})}
+</script></body></html>
