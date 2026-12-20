@@ -15,6 +15,8 @@ import Skills from './sections/Skills';
 import Certifications from './sections/Certifications';
 import Pipeline from './sections/Pipeline';
 import ScrollProgress from './components/ScrollProgress';
+import PipeScrollbar from './components/PipeScrollbar';
+import ScrollData from './components/ScrollData';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 
@@ -31,6 +33,7 @@ function App() {
       duration: 1.2,
     });
     lenisRef.current = lenis;
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -100,6 +103,8 @@ function App() {
       <LoadingScreen onComplete={() => setLoaded(true)} />
       <CustomCursor />
       <ScrollProgress />
+      <PipeScrollbar />
+      {loaded && <ScrollData />}
 
       {/* Background Effects */}
       <Pyramid />

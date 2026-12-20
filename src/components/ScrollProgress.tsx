@@ -26,7 +26,7 @@ export default function ScrollProgress() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-[2px] z-[70] pointer-events-none" aria-hidden="true">
+    <div className="scroll-progress fixed top-0 left-0 right-0 h-[2px] z-[70] pointer-events-none" aria-hidden="true">
       <div
         ref={barRef}
         className="h-full origin-left"

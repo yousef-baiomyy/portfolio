@@ -30,7 +30,7 @@ export default function Footer() {
               Yousef Baiomy
             </div>
             <div className="font-mono-custom text-[10px] tracking-wider text-[#555] uppercase">
-              Data Analyst & Future Data Engineer
+              Data Engineer & Data Analyst
             </div>
             <div className="font-mono-custom text-[10px] tracking-wider text-[#555] mt-4">
               &copy; {new Date().getFullYear()} All rights reserved.

@@ -9,11 +9,11 @@
 export type Glyph = 'collect' | 'clean' | 'model' | 'visualize' | 'decide';
 
 export const PIPELINE: { step: string; tools: string; glyph: Glyph }[] = [
-  { step: 'Collect',   tools: 'CSV · Excel · APIs · Databases', glyph: 'collect' },
-  { step: 'Clean',     tools: 'Python · Pandas · Validation',   glyph: 'clean' },
-  { step: 'Model',     tools: 'SQL · PostgreSQL · SQL Server',  glyph: 'model' },
-  { step: 'Visualize', tools: 'Power BI · DAX · ECharts',       glyph: 'visualize' },
-  { step: 'Decide',    tools: 'KPIs · Insights · Reports',      glyph: 'decide' },
+  { step: 'Extract',      tools: 'CSV · Excel · APIs · OLTP databases',     glyph: 'collect' },
+  { step: 'Clean & Check', tools: 'SSIS · T-SQL · Pandas · Data quality',    glyph: 'clean' },
+  { step: 'Model & Load', tools: 'Star schema · SQL Server · PostgreSQL',   glyph: 'model' },
+  { step: 'Serve',        tools: 'Power BI · DAX · Dashboards',             glyph: 'visualize' },
+  { step: 'Decide',       tools: 'KPIs · Insights · Reports',               glyph: 'decide' },
 ];
 
 export interface LiveQuery {

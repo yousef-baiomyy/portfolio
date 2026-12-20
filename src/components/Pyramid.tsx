@@ -168,6 +168,8 @@ export default function Pyramid() {
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
+      // The hero has its own animated background: skip rendering while it covers the screen
+      if (window.scrollY < window.innerHeight * 0.8) return;
       const time = clock.getElapsedTime();
       const delta = clock.getDelta();
 

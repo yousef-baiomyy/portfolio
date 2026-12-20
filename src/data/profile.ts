@@ -12,14 +12,14 @@ export const PROFILE = {
   /* ── Hero (first screen) ── */
   firstName: 'YOUSEF',
   lastName: 'BAIOMY',
-  label: 'DATA ANALYST / BI / ENGINEER',
-  roles: ['Data Analyst', 'Business Intelligence', 'Future Data Engineer', 'Full-Stack Builder'],
+  label: 'DATA ENGINEER / DATA ANALYST',
+  roles: ['Data Engineering', 'ETL & Data Warehousing', 'Analytics & BI', 'Production Backends'],
   typingWords: [
-    'Python', 'SQL', 'Power BI', 'DAX', 'Pandas', 'PostgreSQL', 'Supabase',
-    'SSIS', 'ETL', 'Data Warehousing', 'Next.js', 'TypeScript', 'Data Cleaning', 'Data Modeling', 'Dashboards & KPIs', 'n8n',
+    'ETL Pipelines', 'SSIS', 'T-SQL', 'Data Warehousing', 'Star Schema Modeling', 'Data Quality Checks',
+    'SQL Server', 'PostgreSQL', 'Python', 'Pandas', 'Power BI', 'DAX', 'Dashboards & KPIs', 'Supabase', 'n8n',
   ],
   heroSubtitle:
-    'Data Analyst turning raw data into decision-ready insights — and building the apps, dashboards and systems that deliver them. Growing toward Data Engineering.',
+    'I build the pipelines and warehouses that turn raw, messy sources into data a business can trust, then analyze it into the KPIs and dashboards behind real decisions. Engineering first, analytics always.',
 
   /* ── Files & links ── */
   // Resume chooser in the hero: put each PDF in /public with this name. First one is the main version.
@@ -42,9 +42,9 @@ export const PROFILE = {
   /* ── About section ── */
   aboutHeading: 'I BUILD SYSTEMS THAT TALK',
   aboutParagraphs: [
-    "I'm Yousef Mohamed Baiomy, a Data Analyst and Computer Science & AI student at the Faculty of Computers and Artificial Intelligence, Cairo University. I've been doing hands-on data work since December 2025 — freelance client projects, independent analyses, and business analytics systems.",
-    'I work with Python, SQL, Power BI, DAX and Excel to clean, model and visualize data — on datasets of 500,000+ rows — and turn it into KPIs, trends, segmentation and business insights that support real decisions.',
-    'I also build the products around the data: web apps, PWAs, dashboards and data layers on PostgreSQL / Supabase with row-level security and role-based access. Now building in Data Engineering: ETL pipelines in SSIS and T-SQL and a Kimball data warehouse, with cloud next.',
+    "I'm Yousef Mohamed Baiomy. I work across data engineering and data analytics, and I study Computer Science & AI at the Faculty of Computers and Artificial Intelligence, Cairo University. I've been doing hands-on data work since December 2025: freelance client projects, independent analyses and full business systems.",
+    'Engineering is my main track. I build ETL pipelines in SSIS and T-SQL, design Kimball star-schema warehouses on SQL Server, and treat data quality as part of the pipeline: profile the sources, quarantine bad rows, and reconcile totals with the source before anything is loaded.',
+    'Analytics is how the data pays off. I use Python, SQL, Power BI and DAX on datasets of 500,000+ rows to find the KPIs, segments and trends people decide with. I also ship the backends around data, like Yousef Academy: a live Google Play app on a 30+ table PostgreSQL database with row-level security and 900+ automated tests. Cloud platforms and orchestration are next.',
   ],
 
   /* ── Experience & education (About section) ── */

@@ -18,6 +18,19 @@ export interface SkillCategory {
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
+    title: 'DATA ENGINEERING',
+    skills: [
+      { name: 'ETL (SSIS · T-SQL)' },
+      { name: 'Data Warehousing (Kimball · Star Schema)' },
+      { name: 'Data Quality & Validation' },
+      { name: 'n8n Automation' },
+      { name: 'Spark', inProgress: true },
+      { name: 'Kafka', inProgress: true },
+      { name: 'Airflow', inProgress: true },
+      { name: 'dbt', inProgress: true },
+    ],
+  },
+  {
     title: 'DATA ANALYSIS',
     skills: [
       { name: 'Python' },
@@ -64,20 +77,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Role-Based Authentication' },
       { name: 'Android (Capacitor)' },
       { name: 'C++ (OOP)' },
-    ],
-  },
-  {
-    title: 'DATA ENGINEERING',
-    inProgress: true,
-    skills: [
-      { name: 'ETL (SSIS · T-SQL)' },
-      { name: 'Data Warehousing (Kimball · Star Schema)' },
-      { name: 'Data Quality & Validation' },
-      { name: 'n8n Automation' },
-      { name: 'Spark', inProgress: true },
-      { name: 'Kafka', inProgress: true },
-      { name: 'Airflow', inProgress: true },
-      { name: 'dbt', inProgress: true },
     ],
   },
   {

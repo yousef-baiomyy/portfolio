@@ -114,7 +114,7 @@ export default function Pipeline() {
           ))}
         </h2>
         <p className="text-base text-[#666] max-w-xl leading-relaxed mb-14">
-          The same pipeline runs behind every project on this page — from messy raw files to the KPIs and dashboards people actually decide with.
+          The same flow runs behind every project on this page: extract raw data from files, apps and databases, clean and check it, load it into a model built for analysis, and serve it as the KPIs and dashboards people decide with.
         </p>
 
         <div className="pipe-row flex flex-col lg:flex-row lg:items-stretch">
@@ -146,8 +146,8 @@ export default function Pipeline() {
           ))}
         </div>
 
-        {/* On screens without room in the hero, the live SQL console lives here */}
-        <div className="xl:hidden mt-14 max-w-[520px]">
+        {/* Live SQL console: real query results from the projects */}
+        <div className="mt-14 max-w-[520px]">
           <LiveQuery />
         </div>
       </div>
