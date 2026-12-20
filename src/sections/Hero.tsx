@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Github, Linkedin, FileText, Briefcase, Mail } from 'lucide-react';
+import { Github, Linkedin, Briefcase, Mail } from 'lucide-react';
 
 /* Content lives in src/data/profile.ts — edit texts there. */
 import { PROFILE } from '../data/profile';
 import LiveQuery from '../components/LiveQuery';
+import ResumeChooser from '../components/ResumeChooser';
 const TYPING_WORDS = PROFILE.typingWords;
 const ROLES = PROFILE.roles;
 
@@ -201,15 +202,7 @@ export default function Hero() {
             ref={buttonsRef}
             className="mt-10 flex flex-wrap gap-4"
           >
-            <a
-              href={PROFILE.cvFile}
-              download
-              className="inline-flex items-center gap-2 px-8 py-4 bg-[#00F0FF] text-[#050505] font-display text-sm font-semibold uppercase tracking-wider hover:bg-white transition-colors duration-300"
-              style={{ pointerEvents: 'auto' }}
-            >
-              <FileText size={16} />
-              Download CV
-            </a>
+            <ResumeChooser />
             <a
               href="#work"
               onClick={(e) => {

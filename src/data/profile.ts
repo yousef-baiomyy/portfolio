@@ -22,7 +22,21 @@ export const PROFILE = {
     'Data Analyst turning raw data into decision-ready insights — and building the apps, dashboards and systems that deliver them. Growing toward Data Engineering.',
 
   /* ── Files & links ── */
-  cvFile: '/Yousef_Mohamed_Baiomy_CV.pdf',   // put the PDF in /public with this name
+  // Resume chooser in the hero: put each PDF in /public with this name. First one is the main version.
+  resumes: [
+    {
+      label: 'Data Analytics & Engineering',
+      roles: 'Data Analyst · BI Analyst · Junior Data Engineer',
+      file: '/Yousef_Mohamed_Baiomy_Data_Analytics_and_Engineering_CV.pdf',
+      primary: true,
+    },
+    {
+      label: 'Full-Stack Developer',
+      roles: 'Full-Stack · Frontend · Backend Developer',
+      file: '/Yousef_Mohamed_Baiomy_Full_Stack_Developer_CV.pdf',
+      primary: false,
+    },
+  ],
   email: 'yousefbaiomy7@gmail.com',
 
   /* ── About section ── */
