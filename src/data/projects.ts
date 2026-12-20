@@ -39,6 +39,7 @@ export const PROJECTS: Project[] = [
     images: ['/nilemart-cover.jpg'],
     difficulty: 'Intermediate',
     year: '2026',
+    linkedin: 'https://lnkd.in/p/e__mxHSt',
     readme: `## NileMart Sales Integration — SSIS ETL
 
 ### Business Problem
@@ -429,26 +430,29 @@ This is an end-to-end project I built myself — from raw data to a deployed app
 - 💻 **GitHub** — https://github.com/yousef-baiomyy/InsightHub`,
   },
   {
-    title: 'GlowCare — E-Commerce Business System',
-    subtitle: 'Storefront + Automated Order Management',
+    title: 'GlowCare — Brand Website & Order System',
+    subtitle: 'E-Commerce Website Built for a Cosmetics Brand',
     category: 'Analytical/Business Systems',
     tags: ['React', 'TypeScript', 'Vite', 'Google Apps Script', 'Telegram Bot API'],
     description:
-      'An e-commerce system for a cosmetics brand that replaced manual order tracking. Customers order from a React storefront with product galleries; a Google Apps Script middleware writes every order into Google Sheets as an order-management workflow and pushes an instant Telegram notification to the owner. Deployed on Vercel.',
-    image: '/glowcare-cover.jpg',
-    images: ['/glowcare-cover.jpg'],
+      'A live e-commerce website I built for Glow Care, a cosmetics brand, to replace manual order tracking. Customers browse the catalog by category, add products to a cart with a free-shipping rule, and check out with Vodafone Cash (full payment or a fixed deposit, with a payment screenshot upload). A Google Apps Script middleware writes every order into Google Sheets as the order-management workflow and pushes an instant Telegram notification to the owner. Deployed on Vercel.',
+    image: '/glowcare-hero.jpg',
+    images: ['/glowcare-hero.jpg', '/glowcare-products.jpg', '/glowcare-cart.jpg', '/glowcare-checkout.jpg'],
     difficulty: 'Intermediate',
     year: '2026',
-    readme: `## GlowCare — E-Commerce Business System
+    liveDemo: 'https://glow-care-updated.vercel.app',
+    readme: `## GlowCare — Brand Website & Order System
 
 ### Overview
-An e-commerce system for **GlowCare**, a cosmetics brand. Orders used to be tracked **manually**. I built a storefront and an automated order pipeline so every order is recorded and the owner is notified instantly.
+A live e-commerce website for **Glow Care**, a cosmetics brand. Orders used to be tracked **manually**. I built the brand's storefront and an automated order pipeline, so every order is recorded and the owner is notified instantly.
 
 ### Business Problem
 Manual order tracking is slow and error-prone: orders get missed, details get copied wrong, and there is no single place to see order status.
 
 ### Solution
-- 🛍️ **Storefront** — React + TypeScript + Vite site with product galleries
+- 🛍️ **Storefront** — React + TypeScript + Vite site with product galleries and category filters (Boxes, Lip Care, Extras), sizes and shades per product
+- 🛒 **Cart** — quantities, subtotal, shipping and a free-shipping progress bar
+- 💳 **Checkout** — name, phone and address, Vodafone Cash full payment or a fixed deposit, and a payment screenshot upload
 - ⚙️ **Backend middleware** — Google Apps Script receives each order
 - 📊 **Google Sheets** — every order lands in a sheet that works as the order-management workflow
 - 🔔 **Telegram Bot API** — the owner gets an instant notification for each new order
@@ -464,7 +468,13 @@ Manual order tracking is slow and error-prone: orders get missed, details get co
 - **React** · **TypeScript** · **Vite**
 - **Google Apps Script** · **Google Sheets**
 - **Telegram Bot API**
-- **Vercel**`,
+- **Vercel**
+
+### Screenshots
+![01 · Brand home page.](/glowcare-hero.jpg)
+![02 · Product catalog with category filters.](/glowcare-products.jpg)
+![03 · Cart with shipping and the free-shipping rule.](/glowcare-cart.jpg)
+![04 · Checkout with Vodafone Cash payment options.](/glowcare-checkout.jpg)`,
   },
   {
     title: 'End-to-End Retail Sales Analytics Pipeline',
