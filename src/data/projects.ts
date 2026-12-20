@@ -13,6 +13,7 @@ export interface Project {
   year: string;
   github?: string;          // leave empty for private repos
   liveDemo?: string;
+  linkedin?: string;        // LinkedIn post about the project (optional)
   private?: boolean;        // true → shows a 'Private repository' lock badge
   readme: string;
 }
@@ -657,47 +658,6 @@ Full-cycle data analysis project investigating how short-form video consumption 
 - "Ideal Users" filter: watch < 1hr ordered by focus DESC
 - "Worst 10" users: lowest task completion + highest screen time
 - Stress level distribution count`,
-  },
-  {
-    title: 'US E-Commerce Sales Analysis',
-    category: 'End-to-End Analysis projects',
-    tags: ['Python', 'MySQL', 'Power BI'],
-    description:
-      'End-to-end analysis of customer shopping trends for a US-based e-commerce platform covering 3,900 customers and $233K in sales. Pipeline spans data cleaning in Python with feature engineering (Is_VIP column), advanced MySQL queries for customer segmentation and category performance, and an interactive Power BI dashboard with dynamic slicers for Season, Gender, and Subscription Status.',
-    image: '/project-ecomm.jpg',
-    difficulty: 'Intermediate',
-    year: '2026',
-    github: 'https://github.com/yousef-baiomyy/US-Ecomm-Sales-Analysis',
-    readme: `## US E-Commerce Sales Analysis
-
-### Overview
-End-to-end analysis of customer shopping trends and sales performance for a US-based e-commerce platform. The workflow covers the entire data lifecycle: from raw data cleaning in Python to advanced SQL querying and interactive Power BI visualization.
-
-### Tech Stack
-- **Python / Pandas** — Data validation, feature engineering, type standardization
-- **MySQL** — Customer segmentation, category performance, payment method analysis
-- **Power BI** — Interactive dashboard with dynamic slicers and KPI cards
-
-### Key Features
-- 🏷️ **Is_VIP Feature** — Custom column classifying high-value customers (purchase > $80)
-- 📊 **Category Sales** — Bar chart: Clothing (104K) → Accessories (74K) → Footwear (36K) → Outerwear (19K)
-- 🍩 **Payment Methods** — Donut chart showing 6 payment methods each ~16% usage
-- 🎛️ **Slicers** — Filter by Season, Gender, Subscription Status
-- 👥 **Age by Gender** — Column chart: Male (117K) vs Female (55K) age sum
-
-### KPIs
-| Metric | Value |
-|--------|-------|
-| Total Sales | $233K |
-| Total Customers | 3,900 |
-| Average Customer Age | 44 years |
-| VIP Rate | 25% |
-
-### SQL Highlights
-- Subscription status segmentation and purchase frequency analysis
-- Category revenue aggregation to identify top revenue drivers
-- Payment method count and ranking
-- VIP customer breakdown by gender`,
   },
   {
     title: 'Python Projects Collection',

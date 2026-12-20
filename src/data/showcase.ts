@@ -43,10 +43,9 @@ export const LIVE_QUERIES: LiveQuery[] = [
     ],
   },
   {
-    project: 'US E-Commerce',
-    sql: 'SELECT category, SUM(purchase_amount) AS sales\nFROM shopping_trends\nGROUP BY category\nORDER BY sales DESC;',
-    rows: [['Clothing', 104], ['Accessories', 74], ['Footwear', 36], ['Outerwear', 19]],
-    prefix: '$',
-    suffix: 'K',
+    project: 'NileMart · SSIS ETL',
+    sql: 'SELECT Channel, COUNT(*) AS clean_rows\nFROM dw.FactSales\nGROUP BY Channel\nORDER BY clean_rows DESC;',
+    rows: [['Branch', 154], ['Online', 50]],
+    suffix: ' rows',
   },
 ];

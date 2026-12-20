@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { ReactElement } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, X, Github, BookOpen, ChevronLeft, ChevronRight, ExternalLink, Lock } from 'lucide-react';
+import { ArrowRight, X, Github, BookOpen, ChevronLeft, ChevronRight, ExternalLink, Lock, Linkedin } from 'lucide-react';
 import GridCanvas from '../components/GridCanvas';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -159,9 +160,10 @@ function ReadmeModal({ project, onClose }: { project: Project; onClose: () => vo
     return elements;
   }
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      data-lenis-prevent
+      className="fixed inset-0 z-[90] flex items-center justify-center p-4"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
       style={{ background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(6px)' }}
     >
@@ -183,6 +185,12 @@ function ReadmeModal({ project, onClose }: { project: Project; onClose: () => vo
                 <ExternalLink size={12} /> Live Demo
               </a>
             )}
+            {project.linkedin && (
+              <a href={project.linkedin} target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-1.5 font-mono-custom text-[10px] tracking-wider text-[#00F0FF] hover:text-white uppercase transition-colors">
+                <Linkedin size={12} /> LinkedIn
+              </a>
+            )}
             {project.github ? (
               <a href={project.github} target="_blank" rel="noopener noreferrer"
                 className="flex items-center gap-1.5 font-mono-custom text-[10px] tracking-wider text-[#555] hover:text-white uppercase transition-colors">
@@ -200,11 +208,12 @@ function ReadmeModal({ project, onClose }: { project: Project; onClose: () => vo
         </div>
 
         {/* Scrollable content */}
-        <div className="overflow-y-auto px-6 py-4 flex-1 scrollbar-thin">
+        <div data-lenis-prevent className="overflow-y-auto overscroll-contain px-6 py-4 flex-1 scrollbar-thin">
           {renderReadme(project.readme)}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -223,13 +232,13 @@ function ProjectImage({ project }: { project: Project }) {
   };
 
   return (
-    <div className="aspect-[16/10] overflow-hidden relative">
+    <div className="aspect-[16/10] overflow-hidden relative bg-[#0D0D0D]">
       {imgs.map((src, i) => (
         <img
           key={src}
           src={src}
           alt={`${project.title} — view ${i + 1}`}
-          className="absolute inset-0 w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+          className="absolute inset-0 w-full h-full object-contain transition-all duration-500 group-hover:scale-[1.02]"
           style={{ opacity: i === idx ? 1 : 0, pointerEvents: i === idx ? 'auto' : 'none' }}
         />
       ))}
@@ -457,6 +466,13 @@ export default function Projects() {
                         View Case Study
                         <ArrowRight size={13} className="transition-transform duration-300 group-hover/link:translate-x-1" />
                       </button>
+                    )}
+                    {project.linkedin && (
+                      <a href={project.linkedin} target="_blank" rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-wider text-[#00F0FF] border border-[#00F0FF]/60 px-4 py-2 uppercase hover:bg-[#00F0FF] hover:text-black transition-colors duration-300">
+                        <Linkedin size={13} />
+                        View on LinkedIn
+                      </a>
                     )}
                     {project.liveDemo && project.github && (
                       <a href={project.github} target="_blank" rel="noopener noreferrer"
