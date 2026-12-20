@@ -142,8 +142,8 @@ Project brief and synthetic dataset from Mohamed Khaled's Data Warehouse mini pr
     tags: ['Next.js 15', 'TypeScript', 'Supabase', 'PostgreSQL', 'Row-Level Security', 'Vercel'],
     description:
       'A clinic management system designed, built and deployed for the Mohamed Hamid Physiotherapy Clinic, a clinic with 10 physicians that ran entirely on paper. Patients, appointments, sessions and payments now live in one PostgreSQL / Supabase system with role-based security. A doctor module adds attendance check-in, a primary doctor for every patient, visit timing and a personal dashboard for each doctor. The system is complete and ready for handover to the clinic.',
-    image: '/clinic-cover.jpg',
-    images: ['/clinic-cover.jpg'],
+    image: '/clinic-01-clinic-day.jpg',
+    images: ['/clinic-01-clinic-day.jpg', '/clinic-02-appointment-statuses.jpg', '/clinic-03-transfer-to-doctor.jpg', '/clinic-04-qr-attendance.jpg', '/clinic-05-doctor-dashboard.jpg', '/clinic-06-doctor-checkin.jpg', '/clinic-07-doctor-attendance.jpg', '/clinic-08-doctors-overview.jpg', '/clinic-09-doctor-profile.jpg', '/clinic-10-manager-dashboard.jpg', '/clinic-11-analytics-collection.jpg', '/clinic-12-analytics-peaks.jpg', '/clinic-13-daily-report.jpg', '/clinic-14-payments.jpg', '/clinic-15-patient-file.jpg', '/clinic-16-week-calendar.jpg', '/clinic-17-month-calendar.jpg', '/clinic-18-booking.jpg', '/clinic-19-confirmations.jpg', '/clinic-20-login.jpg'],
     difficulty: 'Advanced',
     year: '2026',
     // Private client repository — no public GitHub or demo link.
@@ -183,7 +183,29 @@ Requirements with the non-technical owner · PostgreSQL data model · row-level 
 - **Vercel** — hosting
 
 ### Privacy
-The source code is in a **private repository**. Screenshots show no real patient information.`,
+The source code is in a **private repository**. All screenshots use **demo data**, not real patients.
+
+### Screenshots
+![01 · Clinic day: live counts, doctors present today with late arrivals, and the slot map.](/clinic-01-clinic-day.jpg)
+![02 · Every appointment status in one table: completed, cancelled, no-show, pending, confirmed, waiting and in session.](/clinic-02-appointment-statuses.jpg)
+![03 · Moving an appointment to another doctor, with a recorded reason.](/clinic-03-transfer-to-doctor.jpg)
+![04 · Doctor check-in screen on the reception PC: a QR code that changes every 30 seconds, or a PIN.](/clinic-04-qr-attendance.jpg)
+![05 · A doctor's own page: today's patients, next week and monthly sessions.](/clinic-05-doctor-dashboard.jpg)
+![06 · One-tap check-in and check-out from the doctor's phone on the clinic Wi-Fi.](/clinic-06-doctor-checkin.jpg)
+![07 · The doctor's last 30 days: present, late and absent.](/clinic-07-doctor-attendance.jpg)
+![08 · Manager view of every doctor: sessions, attendance, lateness, absences, hours and average wait.](/clinic-08-doctors-overview.jpg)
+![09 · Doctor profile: problem days, attendance log with the check-in method, and corrections.](/clinic-09-doctor-profile.jpg)
+![10 · Manager dashboard: billed, collected, outstanding and collection rate for any period.](/clinic-10-manager-dashboard.jpg)
+![11 · Analytics: daily collection against what was billed.](/clinic-11-analytics-collection.jpg)
+![12 · Peak hours, peak days and completed, cancelled and no-show appointments per day.](/clinic-12-analytics-peaks.jpg)
+![13 · Daily report with PDF and Excel export.](/clinic-13-daily-report.jpg)
+![14 · Payments: collect a session or undo a collection, with time and method.](/clinic-14-payments.jpg)
+![15 · Patient file: plan progress, upcoming appointments, sessions and payments, and a full timeline.](/clinic-15-patient-file.jpg)
+![16 · Week calendar.](/clinic-16-week-calendar.jpg)
+![17 · Month calendar with the load of each day.](/clinic-17-month-calendar.jpg)
+![18 · Booking with live slot capacity, defaulting to the patient's own doctor.](/clinic-18-booking.jpg)
+![19 · Tomorrow's confirmation call list and today's review.](/clinic-19-confirmations.jpg)
+![20 · Staff sign-in.](/clinic-20-login.jpg)`,
   },
   {
     title: 'Yousef Academy',
