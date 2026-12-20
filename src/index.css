@@ -278,18 +278,18 @@ html.pipe-scroll { scrollbar-width: none; }
 html.pipe-scroll::-webkit-scrollbar, html.pipe-scroll body::-webkit-scrollbar { display: none; width: 0; }
 html.pipe-scroll .scroll-progress { display: none; }
 
-.pipe-bar { position: fixed; top: 0; right: 0; z-index: 50; user-select: none; touch-action: none; }
+.pipe-bar { position: fixed; top: 0; right: 0; z-index: 52; user-select: none; touch-action: none; }
 .pipe-bar svg { display: block; overflow: visible; }
 .pipe-bar path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.pipe-outline { stroke: #02050a; stroke-width: 12; }
-.pipe-body { stroke: #2a3949; stroke-width: 10; }
+.pipe-outline { stroke: #02050a; stroke-width: 13; }
+.pipe-body { stroke: #354a60; stroke-width: 11; }
 .pipe-shadow { stroke: rgba(0,0,0,.45); stroke-width: 2.4; }
 .pipe-channel { stroke: #050b14; stroke-width: 4.4; }
 .pipe-idle { stroke: rgba(0,240,255,.16); stroke-width: 1.6; stroke-dasharray: 2 9; animation: pipe-flow 3.2s linear infinite; }
 .pipe-fill { stroke: rgba(0,240,255,.55); stroke-width: 4; filter: drop-shadow(0 0 3px rgba(0,240,255,.75)); }
 .pipe-flow { stroke: #e6feff; stroke-width: 2; stroke-dasharray: 3 14; animation: pipe-flow .9s linear infinite; }
 .pipe-flow-2 { stroke: #00F0FF; stroke-width: 2.6; stroke-dasharray: 1 23; animation-duration: 1.4s; opacity: .9; }
-.pipe-highlight { stroke: rgba(210,230,255,.26); stroke-width: 1.4; }
+.pipe-highlight { stroke: rgba(220,236,255,.34); stroke-width: 1.5; }
 .pipe-flange { stroke: #0b121b; stroke-width: .8; }
 .pipe-clamp rect { fill: #1a2431; stroke: #0b121b; stroke-width: .8; }
 .pipe-clamp .strap { fill: #3c4b5e; }

@@ -278,7 +278,7 @@ export default function Hero() {
       {/* Scroll Indicator */}
       <div
         ref={scrollRef}
-        className="absolute bottom-10 left-6 lg:left-12 flex flex-col items-center gap-3"
+        className="absolute bottom-10 left-6 lg:left-12 hidden md:flex flex-col items-center gap-3"
         style={{ opacity: 0 }}
       >
         <span
